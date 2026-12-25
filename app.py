@@ -10,8 +10,8 @@ app = Flask(__name__)
 with open(Path(__file__).parent / "gradient.pkl", "rb") as f:
     model = pickle.load(f)
 
-# Change these if your classes 0 and 1 mean something else.
-LABELS = {0: "Fail", 1: "Pass"}
+# The target column in the notebook is "Online Classes Taken".
+LABELS = {0: "No online classes", 1: "Takes online classes"}
 
 # Dropdown fields: the numbers must match the encoding used during training.
 CHOICES = {
@@ -42,7 +42,7 @@ PAGE = """
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student Performance Predictor</title>
+<title>Online Class Predictor</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 32px 16px; min-height: 100vh; color: #1e1b4b;
@@ -78,8 +78,8 @@ PAGE = """
 <body>
 <main>
   <header>
-    <h1>Student Performance Predictor</h1>
-    <p>Enter the student's details to get a prediction from a Gradient Boosting model.</p>
+    <h1>Online Class Predictor</h1>
+    <p>Enter the student's details to predict whether they take online classes.</p>
   </header>
 
   {% if error %}<div class="result bad" role="alert">{{ error }}</div>{% endif %}
