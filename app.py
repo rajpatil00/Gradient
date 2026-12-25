@@ -7,7 +7,7 @@ from flask import Flask, render_template_string, request
 
 app = Flask(__name__)
 
-with open(Path(__file__).parent / "Gradient.pkl", "rb") as f:
+with open(Path(__file__).parent / "gradient.pkl", "rb") as f:
     model = pickle.load(f)
 
 # Change these if your classes 0 and 1 mean something else.
